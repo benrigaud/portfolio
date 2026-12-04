@@ -134,7 +134,8 @@ body {
 .section {
 	padding: var(--section-spacing) 1.5rem;
 	border-top: 1px solid var(--color-border-default);
-	scroll-margin-top: 2rem;
+	/* Clears the sticky header when a nav link jumps to the section. */
+	scroll-margin-top: 72px;
 }
 
 .section__inner {
@@ -151,6 +152,57 @@ body {
 	color: var(--color-text-brand);
 	font-family: var(--font-hurin);
 	text-align: left;
+}
+
+/* Button — Figma "Button" component. Primary = filled brand blue (the main
+   action, e.g. contact); Secondary = outline (supporting action). 48px tall
+   by default, so it is a comfortable tap target. */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-8);
+	min-height: 48px;
+	/* 16px / 24px like Figma, minus the 1.5px border so the overall size matches */
+	padding: calc(var(--space-16) - 1.5px) calc(var(--space-24) - 1.5px);
+	border: 1.5px solid transparent;
+	border-radius: var(--radius-full);
+	font-family: var(--font-sans);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		color 0.2s ease;
+}
+
+.btn--primary {
+	background: var(--color-bg-brand);
+	color: var(--color-text-on-brand);
+}
+
+.btn--primary:hover {
+	background: var(--color-bg-brand-strong);
+}
+
+.btn--secondary {
+	border-color: var(--color-border-strong);
+	background: transparent;
+	color: var(--color-text-primary);
+}
+
+.btn--secondary:hover {
+	border-color: var(--color-text-brand);
+	color: var(--color-text-brand);
+}
+
+.btn--small {
+	min-height: 40px;
+	padding: 10px 20px;
+	font-size: 14px;
 }
 
 ::selection {

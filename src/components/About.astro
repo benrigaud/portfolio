@@ -8,7 +8,7 @@ const githubHref = 'https://github.com/benrigaud';
 <section id="about" class="section about">
 	<div class="section__inner">
 		<h3 class="about_name" data-reveal>Ben Rigaud</h3>
-		<p class="about_bio" data-reveal style="--reveal-delay: 0.1s;">Hi, I’m Ben. For the past 7+ years, I’ve been designing and building things for the web. I’m happiest somewhere between Figma and the browser—creating thoughtful interfaces and bringing them to life with code.</p>
+		<p class="about_bio" data-reveal style="--reveal-delay: 0.1s;">Hi, I’m Ben. For 7+ years I’ve designed and built WordPress and Shopify sites for marketing agencies and big brands. I work in Figma and in the browser, and I use AI tools throughout my design and development process to move faster without cutting corners.</p>
 		<div class="about_row" data-reveal style="--reveal-delay: 0.2s;">
 			<ul class="about_socials">
 				<li>
@@ -36,6 +36,7 @@ const githubHref = 'https://github.com/benrigaud';
 					</a>
 				</li>
 			</ul>
+			<div class="about_links">
 			<a class="about_cv" href="/resume-ben-rigaud.pdf" target="_blank" rel="noopener noreferrer">
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="M12 3v12" />
@@ -44,6 +45,7 @@ const githubHref = 'https://github.com/benrigaud';
 				</svg>
 				Download CV
 			</a>
+			</div>
 		</div>
 	</div>
 </section>
@@ -76,21 +78,35 @@ const githubHref = 'https://github.com/benrigaud';
 
 	.about_row {
 		display: flex;
-		align-items: flex-end;
+		flex-wrap: wrap;
+		align-items: center;
 		justify-content: space-between;
+		gap: var(--space-24);
 		margin-top: 2rem;
+	}
+
+	.about_links {
+		display: flex;
+		align-items: center;
+		gap: var(--space-24);
 	}
 
 	.about_socials {
 		list-style: none;
 		display: flex;
-		gap: 15px;
-		margin: 0;
+		gap: 0;
+		margin: 0 0 0 -9.5px;
 		padding: 0;
 	}
 
+	/* 44×44 tap area around each 25px icon (audit: small tap targets);
+	   the negative margin keeps the first icon aligned with the text. */
 	.about_socials a {
-		display: block;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
 		color: var(--color-text-brand);
 		transition: color 0.2s;
 	}
@@ -108,9 +124,11 @@ const githubHref = 'https://github.com/benrigaud';
 		display: inline-flex;
 		align-items: center;
 		gap: 0.35rem;
-		font-size: 14px;
+		/* Figma Utility/Link: Montserrat SemiBold 16, underlined */
+		min-height: 44px;
+		font-size: 16px;
 		color: var(--color-text-brand);
-		font-weight: 700;
+		font-weight: 600;
 		text-decoration: underline;
 		transition: color 0.2s ease;
 	}

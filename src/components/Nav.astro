@@ -1,18 +1,22 @@
 ---
 import Logo from './Logo.astro';
 
+// Figma V4 header: logo on the left, nav links + "Contact me" on the right.
+// Sticky, so the contact action stays visible while scrolling (audit: CTA
+// only reachable at the bottom of the page).
 const links = [
-	{ href: '#about', label: 'readme' },
+	{ href: '#about', label: 'about' },
 	{ href: '#projects', label: 'projects' },
 	{ href: '#contact', label: 'contact' },
 ];
 ---
 
-<div class="nav-sentinel"></div>
-<header class="nav fade-up-in" id="site-nav" style="animation-delay: 0.3s;">
+<header class="nav fade-up-in" id="site-nav" style="animation-delay: 0.1s;">
 	<div class="nav__inner">
-		<nav>
-			<Logo class="nav__logo" width={20} />
+		<a class="nav__home" href="#hero" aria-label="Benrigaud, back to top">
+			<Logo width={28} label="Benrigaud" />
+		</a>
+		<nav class="nav__right" aria-label="Main">
 			<ul class="nav__links">
 				{
 					links.map((link) => (
@@ -22,97 +26,63 @@ const links = [
 					))
 				}
 			</ul>
+			<a class="btn btn--primary btn--small" href="#contact">Contact me</a>
 		</nav>
 	</div>
 </header>
-<div class="nav-spacer" id="site-nav-spacer"></div>
 
 <script>
-	// Sticky header: disabled. This observer is what added the "is-stuck"
-	// class (see the .nav.is-stuck rule below) — re-enable by restoring it.
-	// const sentinel = document.querySelector('.nav-sentinel');
-	// const nav = document.getElementById('site-nav');
-	// const spacer = document.getElementById('site-nav-spacer');
-	//
-	// if (sentinel && nav && spacer) {
-	// 	let naturalHeight = nav.offsetHeight;
-	//
-	// 	const observer = new IntersectionObserver(
-	// 		([entry]) => {
-	// 			const stuck = entry.boundingClientRect.top < 0;
-	// 			spacer.style.height = stuck ? `${naturalHeight}px` : '0px';
-	// 			nav.classList.toggle('is-stuck', stuck);
-	// 		},
-	// 		{ threshold: 0 },
-	// 	);
-	// 	observer.observe(sentinel);
-	//
-	// 	window.addEventListener('resize', () => {
-	// 		if (!nav.classList.contains('is-stuck')) {
-	// 			naturalHeight = nav.offsetHeight;
-	// 		}
-	// 	});
-	// }
+	// Adds a bottom border once the page has scrolled, so the sticky header
+	// separates from the content under it.
+	const nav = document.getElementById('site-nav');
+	if (nav) {
+		const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
+		update();
+		window.addEventListener('scroll', update, { passive: true });
+	}
 </script>
 
 <style>
-	.nav-sentinel {
-		height: 0;
-	}
-
-	.nav-spacer {
-		height: 0;
-	}
-
-	.nav{
-		:global(.nav__logo){
-			display: none;
-		}
-
-		nav {
-			display: flex;
-			align-items: center;
-			gap: 1rem;
-		}
-	}
-
-	.nav.is-stuck {
-		position: fixed;
+	.nav {
+		position: sticky;
 		top: 0;
-		left: 0;
-		right: 0;
 		z-index: 50;
+		padding: var(--space-16) 1.5rem;
 		background-color: var(--color-bg-default);
-		border-bottom: 1px solid var(--color-border-subtle);
-		display: flex;
-		:global(.nav__logo){
-			display: block;
-		}
+		border-bottom: 1px solid transparent;
+		transition: border-color 0.2s ease;
+	}
 
-		.nav__inner {
-			justify-content: flex-start;
-		}
+	.nav.is-scrolled {
+		border-bottom-color: var(--color-border-default);
 	}
 
 	.nav__inner {
-		width: 100%;
-		max-width: var(--container-width);
-		margin: 0 auto;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		gap: var(--space-24);
+		max-width: var(--container-width);
+		margin: 0 auto;
+	}
+
+	.nav__home {
+		display: flex;
+		color: var(--color-text-primary);
+	}
+
+	.nav__right {
+		display: flex;
+		align-items: center;
+		gap: var(--space-40);
 	}
 
 	.nav__links {
 		list-style: none;
 		display: flex;
-		gap: 1.5rem;
+		gap: var(--space-24);
 		margin: 0;
-		padding: 100px 0 0;
-	}
-
-	.nav.is-stuck .nav__links {
-		padding: 1rem 1.5rem;
+		padding: 0;
 	}
 
 	.nav__links a {
@@ -125,5 +95,14 @@ const links = [
 
 	.nav__links a:hover {
 		color: var(--color-text-brand);
+	}
+
+	/* On small screens the links don't fit next to the button: keep the
+	   logo + Contact me, and drop the section links (the page is short and
+	   scrolls naturally). */
+	@media (max-width: 640px) {
+		.nav__links {
+			display: none;
+		}
 	}
 </style>

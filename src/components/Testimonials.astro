@@ -1,0 +1,64 @@
+---
+// "kind words" — client proof placed just above the contact section (Figma
+// V4; audit: no testimonials or proof near the contact decision).
+//
+// The section only renders when this list has at least one entry, so the
+// live site never shows placeholder text. Add real quotes you have
+// permission to publish, e.g.:
+//   { quote: 'Ben rebuilt our store in…', name: 'Jane Doe', role: 'Founder, Avinut' },
+// TODO: add real testimonials.
+const testimonials: { quote: string; name: string; role?: string }[] = [];
+---
+
+{
+	testimonials.length > 0 && (
+		<section id="kind-words" class="section testimonials">
+			<div class="section__inner">
+				<p class="section__title" data-reveal>kind words</p>
+				<div class="testimonials__list">
+					{testimonials.map((t, i) => (
+						<figure class="testimonial" data-reveal style={`--reveal-delay: ${i * 0.1}s;`}>
+							<blockquote>“{t.quote}”</blockquote>
+							<figcaption>
+								{t.name}
+								{t.role && <span> · {t.role}</span>}
+							</figcaption>
+						</figure>
+					))}
+				</div>
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.testimonials__list {
+		display: grid;
+		gap: var(--space-24);
+	}
+
+	.testimonial {
+		display: grid;
+		gap: var(--space-20);
+		margin: 0;
+		padding: var(--space-32);
+		border: 1px solid var(--color-border-default);
+		border-radius: var(--radius-md);
+		background: var(--color-bg-surface);
+	}
+
+	.testimonial blockquote {
+		margin: 0;
+		font-size: 22px;
+		font-style: italic;
+		font-weight: 500;
+		line-height: 1.4;
+		color: var(--color-text-primary);
+	}
+
+	.testimonial figcaption {
+		font-size: 16px;
+		font-weight: 600;
+		color: var(--color-text-secondary);
+	}
+</style>
