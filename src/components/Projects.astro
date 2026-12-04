@@ -26,6 +26,12 @@ import gobeconShot from '../images/projects/gobecon/shot.webp';
 
 import portfolioFull from '../images/projects/portfolio/full.webp';
 import portfolioShot from '../images/projects/portfolio/shot.webp';
+import portfolioDesignSystem from '../images/projects/portfolio/design-system.webp';
+
+import comebienShot from '../images/projects/comebien/shot.webp';
+import comebienDesignSystem from '../images/projects/comebien/design-system.webp';
+import comebienCarouselFuerza from '../images/projects/comebien/carousel-fuerza.webp';
+import comebienCarouselNavidad from '../images/projects/comebien/carousel-navidad.webp';
 
 import auditorShot from '../images/projects/landing-auditor/shot.webp';
 import auditorSummary from '../images/projects/landing-auditor/summary.webp';
@@ -81,6 +87,29 @@ const projects = [
 		facets: [{ type: 'Development', icons: ['js'], image: auditorShot }],
 	},
 	{
+		// DRAFT — review the copy. Client work: make sure Kath Gómez is OK
+		// with it being shown. Images are the "Showcase" page of the
+		// Comebien Figma file (1600×1200 frames).
+		title: 'Comebien Design System',
+		meta: 'Design system · Instagram',
+		description: 'A Figma design system and AI-ready Instagram carousel templates for nutritionist Kath Gómez: she adds the content, and the post is generated on brand.',
+		demoHref: '',
+		githubHref: '',
+		facts: { Role: 'Design system and social media design', Platform: 'Instagram', Stack: 'Figma variables, text styles, components', Year: '2026' },
+		caseStudy: {
+			overview:
+				'A design system in Figma for Kath Gómez, a nutritionist who shares practical nutrition tips on Instagram. It covers color, typography, spacing and a reusable Post component for 1080×1350 carousels: cover, content pages and a closing call to action.',
+			challenge:
+				'The posts were designed one by one. The file had three color styles and nothing else: no variables, no text styles and no components, so every new carousel started by copying an old one and fixing it by hand, which made the look drift from post to post.',
+			approach:
+				'I set up primitive and semantic color variables around the brand green, spacing and radius tokens, and a full Montserrat type scale as text styles. On top of that I built a Post component with cover, inner page and outro variants, so a new carousel is mostly swapping text and photos.\n\nI also set it up with AI: the client only provides the content for a post, and AI generates the carousel in Figma using the design system and components, so it comes out on brand and ready to review before publishing.',
+			outcome:
+				'Two complete carousels are built on the system so far: a 6-slide guide on eating for strength training and a 9-slide guide on the holidays and food. Every slide uses the same tokens and components, so the feed looks consistent, and new posts now start from the client’s content instead of a blank design file.',
+		},
+		images: [comebienShot, comebienDesignSystem, comebienCarouselFuerza, comebienCarouselNavidad],
+		facets: [{ type: 'Design', icons: ['figma'], image: comebienShot }],
+	},
+	{
 		title: 'Avinut Ecommerce',
 		meta: 'Design + Development · Shopify',
 		description: 'A custom Shopify storefront built for Avinut, covering everything from product pages to checkout.',
@@ -121,7 +150,7 @@ const projects = [
 		githubHref: 'https://github.com/benrigaud/portfolio',
 		facts: { Role: 'Design and development', Platform: 'Astro', Stack: 'Figma, Astro, HTML, CSS, vanilla JS', Year: '' },
 		caseStudy: { overview: '', challenge: '', approach: '', outcome: '' },
-		images: [portfolioFull],
+		images: [portfolioFull, portfolioDesignSystem],
 		facets: [{ type: ['Design', 'Development'], icons: ['figma', 'astro'], image: portfolioShot, video: portfolioSceneVideo }],
 	},
 ];
@@ -1390,6 +1419,13 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 	.project-modal__story.is-design-only :global(.project-modal__thumb img) {
 		object-fit: contain;
 		object-position: center;
+	}
+
+	/* Design-only projects use 4:3 artwork (logo boards, Dribbble-size
+	   shots), so their hero frame is 4:3 too, instead of letterboxing it
+	   inside the 16:10 frame used for website screenshots. */
+	.project-modal__story.is-design-only :global(.project-modal__shots--hero .project-modal__thumb) {
+		aspect-ratio: 4 / 3;
 	}
 
 	.project-modal__links {
