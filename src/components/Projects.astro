@@ -798,8 +798,9 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 		margin-right: -1.5rem;
 	}
 
+	/* Figma Project Card: 506px wide */
 	.project-slide {
-		width: clamp(280px, 42vw, 460px);
+		width: clamp(280px, 42vw, 506px);
 		height: auto;
 	}
 
@@ -879,7 +880,7 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 		height: 100%;
 		margin: 0;
 		padding: 0;
-		border: 1px solid var(--color-border-default);
+		border: none;
 		overflow: hidden;
 		background: var(--color-bg-default);
 		color: var(--color-text-primary);
@@ -893,7 +894,8 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 	.project-card__media {
 		position: relative;
 		display: block;
-		aspect-ratio: 16 / 9;
+		/* Figma Project Card image: 506 × 333, same crop for every card */
+		aspect-ratio: 506 / 333;
 		overflow: hidden;
 		transition: transform 0.2s ease;
 	}
@@ -937,11 +939,6 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 		background: linear-gradient(135deg, #dbe9fe 50%, var(--color-white) 50%);
 	}
 
-	.project-card__media--design,
-	.project-card__media--design-development {
-		aspect-ratio: 1 / 0.8;
-	}
-
 	.project-card:hover .project-card__media {
 		transform: translateY(-4px);
 	}
@@ -952,7 +949,8 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 		align-items: flex-start;
 		gap: 10px;
 		margin-top: 0;
-		padding: var(--space-20);
+		/* Top padding only — no side or bottom padding */
+		padding: var(--space-20) 0 0;
 		background: var(--color-bg-default);
 	}
 

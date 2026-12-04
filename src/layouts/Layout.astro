@@ -63,7 +63,8 @@ const personSchema = {
 
 		<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 	</head>
-	<body>
+	<!-- Site theme: "theme-light" uses the Figma Light colors; remove the class for the Dark theme. -->
+	<body class="theme-light">
 		<slot />
 		<Cursor />
 	</body>
