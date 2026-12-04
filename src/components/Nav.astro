@@ -1,8 +1,8 @@
 ---
-import logo from '../images/logo.png';
+import Logo from './Logo.astro';
 
 const links = [
-	{ href: '#about', label: 'about me' },
+	{ href: '#about', label: 'readme' },
 	{ href: '#projects', label: 'projects' },
 	{ href: '#contact', label: 'contact' },
 ];
@@ -12,7 +12,7 @@ const links = [
 <header class="nav fade-up-in" id="site-nav" style="animation-delay: 0.3s;">
 	<div class="nav__inner">
 		<nav>
-			<img class="hero__logo" src={logo.src} width="20" height="auto" alt="Logo" />
+			<Logo class="nav__logo" width={20} />
 			<ul class="nav__links">
 				{
 					links.map((link) => (
@@ -65,7 +65,7 @@ const links = [
 	}
 
 	.nav{
-		img{
+		:global(.nav__logo){
 			display: none;
 		}
 
@@ -82,10 +82,10 @@ const links = [
 		left: 0;
 		right: 0;
 		z-index: 50;
-		background-color: var(--color-white);
-		border-bottom: 1px solid var(--color-border);
+		background-color: var(--color-bg-default);
+		border-bottom: 1px solid var(--color-border-subtle);
 		display: flex;
-		img{
+		:global(.nav__logo){
 			display: block;
 		}
 
@@ -116,7 +116,7 @@ const links = [
 	}
 
 	.nav__links a {
-		color: var(--color-black);
+		color: var(--color-text-primary);
 		text-decoration: underline;
 		font-family: var(--font-hurin);
 		font-size: 18px;
@@ -124,6 +124,6 @@ const links = [
 	}
 
 	.nav__links a:hover {
-		color: var(--color-blue);
+		color: var(--color-text-brand);
 	}
 </style>

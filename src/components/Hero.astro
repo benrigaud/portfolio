@@ -1,6 +1,6 @@
 ---
 import Nav from './Nav.astro';
-import logo from '../images/logo.png';
+import Logo from './Logo.astro';
 import iconShopify from '../images/icons/icon-shopify.svg';
 import iconFigma from '../images/icons/icon-figma.svg';
 import iconGithub from '../images/icons/icon-github.svg';
@@ -18,7 +18,7 @@ import iconWordpress from '../images/icons/icon-wordpress.svg';
 	</div>
 	<div class="section__inner hero__inner">
 		<div class="hero__top fade-up-in">
-			<img class="hero__logo" src={logo.src} width="40" height="auto" alt="Logo" />
+			<Logo class="hero__logo" width={40} />
 			<h1 class="hero__brand">benrigaud<span class="hero__brand-dot">*</span></h1>
 		</div>
 		<p class="hero__heading">
@@ -37,7 +37,8 @@ import iconWordpress from '../images/icons/icon-wordpress.svg';
 		display: flex;
 		align-items: center;
 		line-height: 1;
-		background-color: var(--color-sand);
+		background-color: var(--color-bg-default);
+		border-top: none;
 	}
 
 	.hero__inner {
@@ -118,16 +119,18 @@ import iconWordpress from '../images/icons/icon-wordpress.svg';
 		font-family: var(--font-hurin);
 		font-weight: 800;
 		font-size: 22px;
-		color: var(--color-black);
+		color: var(--color-text-primary);
 	}
 
 	.hero__brand-dot {
-		color: var(--color-blue);
+		color: var(--color-text-brand);
 	}
 
 	.hero__heading {
-		font-size: clamp(4rem, 10vw, 8rem);
+		/* Figma Display/Large: Hurin 110 / 100% */
+		font-size: clamp(3.5rem, 9.5vw, 110px);
 		margin: 0 0 0.5rem;
+		color: var(--color-text-primary);
 		font-family: var(--font-hurin);
 		font-weight: 400;
 	}
@@ -142,7 +145,7 @@ import iconWordpress from '../images/icons/icon-wordpress.svg';
 	}
 
 	.hero__dot {
-		color: var(--color-blue);
+		color: var(--color-text-brand);
 	}
 
 	@keyframes hero-line-in {

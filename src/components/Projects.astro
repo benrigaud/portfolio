@@ -172,7 +172,7 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 
 <section id="projects" class="section projects">
 	<div class="section__inner">
-		<p class="section__title" data-reveal>Projects</p>
+		<p class="section__title" data-reveal>projects</p>
 		<p class="projects__filter" data-project-filter>
 			<span class="projects__filter-label">Filter:</span>
 			{
@@ -277,7 +277,7 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 
 	<script type="application/json" id="projects-data" set:html={modalDataJson} />
 
-	<dialog class="project-modal" data-project-modal>
+	<dialog class="project-modal theme-light" data-project-modal>
 		<button type="button" class="project-modal__close" data-modal-close aria-label="Close">×</button>
 		<div class="project-modal__layout">
 			<aside class="project-modal__sidebar">
@@ -699,7 +699,7 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 
 <style>
 	.projects {
-		background-color: var(--color-white);
+		background-color: var(--color-bg-default);
 		overflow: hidden;
 	}
 
@@ -713,9 +713,9 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 	}
 
 	.projects__filter-label {
-		font-size: 14px;
-		font-weight: 800;
-		color: var(--color-black);
+		font-size: 16px;
+		font-weight: 600;
+		color: var(--color-text-primary);
 	}
 
 	@media (max-width: 640px) {
@@ -729,13 +729,14 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 	.projects__filter-btn {
 		min-width: 80px;
 		padding: 6px 12px;
-		border: 1px solid var(--color-border);
-		border-radius: 999px;
-		background: var(--color-white);
+		border: 1px solid var(--color-bg-subtle);
+		border-radius: var(--radius-full);
+		background: var(--color-bg-subtle);
 		font: inherit;
 		font-size: 14px;
-		font-weight: 700;
-		color: var(--color-black);
+		font-weight: 600;
+		line-height: 1;
+		color: var(--color-text-primary);
 		cursor: pointer;
 		transition:
 			background-color 0.2s ease,
@@ -744,13 +745,13 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 	}
 
 	.projects__filter-btn:hover {
-		border-color: var(--color-blue);
+		border-color: var(--color-bg-brand);
 	}
 
 	.projects__filter-btn.is-active {
-		border-color: var(--color-blue);
-		background: var(--color-blue);
-		color: var(--color-white);
+		border-color: var(--color-bg-brand);
+		background: var(--color-bg-brand);
+		color: var(--color-text-on-brand);
 	}
 
 	.projects-slider__nav {
@@ -768,10 +769,10 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 		width: 44px;
 		height: 44px;
 		padding: 0;
-		border: 1px solid var(--color-border);
+		border: 1px solid var(--color-border-default);
 		border-radius: 50%;
-		background: var(--color-white);
-		color: var(--color-black);
+		background: transparent;
+		color: var(--color-text-primary);
 		cursor: pointer;
 		transition:
 			border-color 0.2s ease,
@@ -780,8 +781,8 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 	}
 
 	.projects-slider__arrow:hover {
-		border-color: var(--color-blue);
-		color: var(--color-blue);
+		border-color: var(--color-text-brand);
+		color: var(--color-text-brand);
 	}
 
 	.projects-slider__arrow.swiper-button-disabled {
@@ -878,15 +879,15 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 		height: 100%;
 		margin: 0;
 		padding: 0;
-		border: 1px solid var(--color-border);
+		border: 1px solid var(--color-border-default);
 		overflow: hidden;
-		background: var(--color-white);
-		color: inherit;
+		background: var(--color-bg-default);
+		color: var(--color-text-primary);
 		text-decoration: none;
 		text-align: inherit;
 		font: inherit;
 		cursor: pointer;
-		border-radius: 10px;
+		border-radius: 0;
 	}
 
 	.project-card__media {
@@ -949,51 +950,74 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 1rem;
+		gap: 10px;
 		margin-top: 0;
-		padding: 20px;
-		background: var(--color-white);
+		padding: var(--space-20);
+		background: var(--color-bg-default);
 	}
 
 	.project-card__title {
-		font-weight: 800;
+		/* Figma Heading/H3: Hurin 26 / 130% */
+		font-family: var(--font-hurin);
+		font-weight: 400;
 		font-size: 26px;
-		line-height: 1.2;
-		color: var(--color-black);
+		line-height: 1.3;
+		color: var(--color-text-primary);
 		transition: color 0.2s ease;
 	}
 
 	.project-card__description {
+		/* Figma Body/Regular: Montserrat Medium 16 / 150% */
 		font-size: 16px;
+		font-weight: 500;
 		line-height: 1.5;
-		color: var(--color-black);
+		color: var(--color-text-primary);
 	}
 
 	.project-card__icons {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
+		gap: var(--space-8);
 		flex-shrink: 0;
-		color: var(--color-black);
+		padding-top: 4px;
+		color: var(--color-text-primary);
 	}
 
 	.project-card__icons svg {
-		width: 20px;
-		height: 20px;
+		width: 25px;
+		height: 25px;
+	}
+
+	/* The tech icons are drawn dark-on-light (#272727 shapes, white
+	   knock-outs). On the dark card, flip them: shapes → text/primary,
+	   knock-outs → bg/default — same as the Figma Icon/Tech components. */
+	.project-card__icons :global(svg [fill="#272727"]),
+	.project-card__icons :global(svg [fill="black"]) {
+		fill: var(--color-text-primary);
+	}
+
+	.project-card__icons :global(svg [stroke="#272727"]) {
+		stroke: var(--color-text-primary);
+	}
+
+	.project-card__icons :global(svg [fill="white"]) {
+		fill: var(--color-bg-default);
 	}
 
 	.project-card__cta {
 		display: flex;
 		align-items: center;
-		gap: 0.6rem;
+		gap: 6px;
+		padding-top: var(--space-20);
+		/* Figma Utility/Caption: Montserrat SemiBold 13 */
 		font-size: 13px;
-		font-weight: 700;
-		color: var(--color-black);
+		font-weight: 600;
+		color: var(--color-text-primary);
 		transition: color 0.2s ease;
 	}
 
 	.project-card__cta-arrow {
-		color: var(--color-blue);
+		color: var(--color-text-brand);
 		flex-shrink: 0;
 		transition: transform 0.2s ease;
 	}
@@ -1010,16 +1034,16 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 	   above, that markup is injected raw and never gets the scoped
 	   data-astro-cid attribute a normal (scoped) selector here would require. */
 	.project-card:hover .project-card__title {
-		color: var(--color-blue);
+		color: var(--color-text-brand);
 	}
 
 	.project-card:hover .project-card__icons :global(svg [fill="#272727"]),
 	.project-card:hover .project-card__icons :global(svg [fill="black"]) {
-		fill: var(--color-blue);
+		fill: var(--color-text-brand);
 	}
 
 	.project-card:hover .project-card__icons :global(svg [stroke="#272727"]) {
-		stroke: var(--color-blue);
+		stroke: var(--color-text-brand);
 	}
 
 	.project-card__icons :global(svg [fill="#272727"]),
@@ -1042,8 +1066,8 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 		overflow-y: auto;
 		border: none;
 		padding: 2.5rem;
-		color: var(--color-black);
-		background: var(--color-sand);
+		color: var(--color-text-primary);
+		background: var(--color-bg-default);
 	}
 
 	.project-modal::backdrop {
@@ -1139,10 +1163,10 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 		padding: 0;
 		border: none;
 		border-radius: 50%;
-		background: var(--color-sand);
+		background: var(--color-bg-default);
 		font-size: 2rem;
 		line-height: 1;
-		color: var(--color-black);
+		color: var(--color-text-primary);
 		cursor: pointer;
 	}
 
@@ -1177,7 +1201,7 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 
 	.project-modal__type {
 		margin: 0 0 0.25rem;
-		color: var(--color-blue);
+		color: var(--color-text-brand);
 		font-weight: 600;
 	}
 
@@ -1201,7 +1225,7 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 		align-items: center;
 		gap: 0.75rem;
 		margin-bottom: 1.25rem;
-		color: var(--color-black);
+		color: var(--color-text-primary);
 	}
 
 	.project-modal__icons svg {
@@ -1219,7 +1243,7 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 		gap: 1rem;
 		margin: 0 0 1.5rem;
 		padding-top: 1.25rem;
-		border-top: 1px solid var(--color-border);
+		border-top: 1px solid var(--color-border-default);
 	}
 
 	.project-modal__facts[hidden] {
@@ -1230,7 +1254,7 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 	   :global() note on .project-modal__thumb below. */
 	:global(.project-modal__fact dt) {
 		margin: 0 0 0.15rem;
-		color: var(--color-text-muted);
+		color: var(--color-text-secondary);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -1280,7 +1304,7 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 
 	:global(.project-modal__gallery-hint) {
 		margin: 0;
-		color: var(--color-text-muted, #6b7280);
+		color: var(--color-text-secondary);
 		font-size: 0.85rem;
 	}
 
@@ -1338,13 +1362,13 @@ const modalDataJson = JSON.stringify(modalData).replace(/</g, '\\u003c');
 	}
 
 	.project-modal__link {
-		color: var(--color-blue);
+		color: var(--color-text-brand);
 		font-weight: 600;
 		text-decoration: underline;
 	}
 
 	.project-modal__link:hover {
-		color: var(--color-black);
+		color: var(--color-text-primary);
 	}
 
 	.project-lightbox {
