@@ -61,32 +61,6 @@ import portfolioSceneVideo from '../images/scenes/scene-portfolio.mp4';
 // TODO: write the caseStudy copy and add a year for each project.
 const projects = [
 	{
-		// DRAFT — review the copy, and confirm the GitHub repo is public
-		// (a private repo link shows visitors a 404). Images are crops of
-		// the audit report it produced for benrigaud.com on Dec 4, 2026.
-		title: 'Landing Page Auditor',
-		meta: 'Development · AI agent',
-		description: 'An AI-powered tool that captures a landing page, reviews it against a 10-point checklist and suggests conversion experiments in a shareable report.',
-		demoHref: '',
-		githubHref: 'https://github.com/benrigaud/landing-auditor',
-		facts: { Role: 'Design and development', Platform: 'Node.js command-line tool', Stack: 'Node.js, Playwright, Claude API', Year: '2026' },
-		caseStudy: {
-			overview:
-				'A command-line tool I built that audits a landing page the way a conversion specialist would. It captures the page on desktop and mobile, reviews it with AI against a 10-point checklist, suggests ranked A/B test ideas and builds a shareable HTML report.',
-			challenge:
-				'Landing page reviews are slow and inconsistent: someone has to screenshot the page on two devices, go through the same checks every time and write up what to fix. I wanted a repeatable first pass that points to the exact element on the page, not generic advice.',
-			approach:
-				'Playwright captures both views and records where every element sits. The AI review reads the screenshots and page text, and each finding has to point to an element as evidence, which the report crops and highlights. A second pass turns the issues into conversion experiments scored by impact, confidence and effort. An optional agent clears cookie banners and popups before capture, using only safe actions.\n\nThe checklist and rules live in Markdown files, so I can tune the audit without touching the code, and an evaluation script checks whether a rule change actually improves the results.',
-			outcome:
-				'I use it on my own work: the latest redesign of this portfolio (sticky header, hero buttons, clearer labels) came straight from its report. It is still a prototype, and a web version is next on the roadmap.',
-		},
-		images: [auditorSummary, auditorIssueCta, auditorIssueHeadline, auditorCroIdeas],
-		facets: [{ type: 'Development', icons: ['js'], image: auditorShot }],
-	},
-	{
-		// DRAFT — review the copy. Client work: make sure Kath Gómez is OK
-		// with it being shown. Images are the "Showcase" page of the
-		// Comebien Figma file (1600×1200 frames).
 		title: 'Comebien Design System',
 		meta: 'Design system · Instagram',
 		description: 'A Figma design system and AI-ready Instagram carousel templates for nutritionist Kath Gómez: she adds the content, and the post is generated on brand.',
@@ -105,6 +79,26 @@ const projects = [
 		},
 		images: [comebienShot, comebienDesignSystem, comebienCarouselFuerza, comebienCarouselNavidad],
 		facets: [{ type: 'Design', icons: ['figma'], image: comebienShot }],
+	},
+	{
+		title: 'Landing Page Auditor',
+		meta: 'Development · AI agent',
+		description: 'An AI-powered tool that captures a landing page, reviews it against a 10-point checklist and suggests conversion experiments in a shareable report.',
+		demoHref: '',
+		githubHref: 'https://github.com/benrigaud/landing-auditor',
+		facts: { Role: 'Design and development', Platform: 'Node.js command-line tool', Stack: 'Node.js, Playwright, Claude API', Year: '2026' },
+		caseStudy: {
+			overview:
+				'A command-line tool I built that audits a landing page the way a conversion specialist would. It captures the page on desktop and mobile, reviews it with AI against a 10-point checklist, suggests ranked A/B test ideas and builds a shareable HTML report.',
+			challenge:
+				'Landing page reviews are slow and inconsistent: someone has to screenshot the page on two devices, go through the same checks every time and write up what to fix. I wanted a repeatable first pass that points to the exact element on the page, not generic advice.',
+			approach:
+				'Playwright captures both views and records where every element sits. The AI review reads the screenshots and page text, and each finding has to point to an element as evidence, which the report crops and highlights. A second pass turns the issues into conversion experiments scored by impact, confidence and effort. An optional agent clears cookie banners and popups before capture, using only safe actions.\n\nThe checklist and rules live in Markdown files, so I can tune the audit without touching the code, and an evaluation script checks whether a rule change actually improves the results.',
+			outcome:
+				'I use it on my own work: the latest redesign of this portfolio (sticky header, hero buttons, clearer labels) came straight from its report. It is still a prototype, and a web version is next on the roadmap.',
+		},
+		images: [auditorSummary, auditorIssueCta, auditorIssueHeadline, auditorCroIdeas],
+		facets: [{ type: 'Development', icons: ['js'], image: auditorShot }],
 	},
 	{
 		title: 'Avinut Ecommerce',
