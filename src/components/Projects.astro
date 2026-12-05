@@ -22,6 +22,11 @@ import avinutWebsiteProductHome from '../images/projects/avinut-website/product-
 import avinutWebsiteShot from '../images/projects/avinut-website/shot.webp';
 
 
+import gobeconShot from '../images/projects/gobecon/shot.webp';
+import gobeconBefore from '../images/projects/gobecon/before.webp';
+import gobeconDesignSystem from '../images/projects/gobecon/design-system.webp';
+import gobeconFull from '../images/projects/gobecon/full.webp';
+
 import portfolioFull from '../images/projects/portfolio/full.webp';
 import portfolioShot from '../images/projects/portfolio/shot.webp';
 import portfolioDesignSystem from '../images/projects/portfolio/design-system.webp';
@@ -99,6 +104,27 @@ const projects = [
 		},
 		images: [auditorSummary, auditorIssueCta, auditorIssueHeadline, auditorCroIdeas],
 		facets: [{ type: 'Development', icons: ['js'], image: auditorShot }],
+	},
+	{
+		title: 'Gobecon Website',
+		meta: 'Design + Development · Static site',
+		description: 'A redesign of the marketing site for Grupo Gobecon, a construction company in Santo Domingo: a Figma design system, an audit-driven update and a fast static front end.',
+		demoHref: 'https://benrigaud.github.io/gobecon/',
+		githubHref: 'https://github.com/benrigaud/gobecon',
+		facts: { Role: 'UX/UI design, front-end development', Platform: 'Static site', Stack: 'Figma, HTML, CSS, JavaScript', Year: '2026' },
+		// DRAFT: review the case study copy before publishing.
+		caseStudy: {
+			overview:
+				'A one-page site for Grupo Gobecon, a construction and engineering company in Santo Domingo. It presents their services, company story and residential tower projects, and its job is to turn visitors into quote requests.',
+			challenge:
+				'The first version looked clean but said little: a generic headline, service cards with only a name, a gray-only palette where the main button blended into the hero photo, and a contact form with no labels. Running it through my Landing Page Auditor confirmed it: no clear offer, thin proof and inconsistent calls to action ("Cotizar", "Contactanos", "Enviar").',
+			approach:
+				'I built a design system in Figma first: color, type and spacing variables, text styles and components for buttons, cards, tabs, the accordion, header and footer. Then I duplicated the page and applied the audit: a subline under the headline saying what they do and where, an amber accent reserved for actions, one "Solicitar cotización" label everywhere, a phone number in the header, a bento grid with a line per service, and a "Solicitar información" button on each project.\n\nThe site code mirrors the Figma tokens as CSS custom properties, so the design file and the live page use the same names and values.',
+			outcome:
+				'The page now leads from the offer to a single, high-contrast action, and every project ends with a way to ask about it. For now, contact goes straight to a call or an email, and a form can come back once a backend is in place.',
+		},
+		images: [gobeconShot, gobeconBefore, gobeconDesignSystem, gobeconFull],
+		facets: [{ type: ['Design', 'Development'], icons: ['figma', 'html', 'css', 'js'], image: gobeconShot }],
 	},
 	{
 		title: 'Avinut Ecommerce',
