@@ -42,6 +42,9 @@ import auditorSummary from '../images/projects/landing-auditor/summary.webp';
 import auditorIssueCta from '../images/projects/landing-auditor/issue-cta.webp';
 import auditorIssueHeadline from '../images/projects/landing-auditor/issue-headline.webp';
 import auditorCroIdeas from '../images/projects/landing-auditor/cro-ideas.webp';
+import auditorWaitingGif from '../images/projects/landing-auditor/waiting.gif';
+import auditorAppWaiting from '../images/projects/landing-auditor/app-waiting.webp';
+import auditorAppForm from '../images/projects/landing-auditor/app-form.webp';
 
 // Not a recognized image extension, so Vite hands back a plain hashed URL
 // string rather than an ImageMetadata object (no astro:assets processing —
@@ -92,7 +95,7 @@ const projects = [
 		description: 'An AI-powered tool that captures a landing page, reviews it against a 10-point checklist and suggests conversion experiments in a shareable report.',
 		demoHref: '',
 		githubHref: 'https://github.com/benrigaud/landing-auditor',
-		facts: { Role: 'Design and development', Platform: 'Node.js command-line tool', Stack: 'Node.js, Playwright, Claude API', Year: '2026' },
+		facts: { Role: 'Design and development', Platform: 'Command line and local app', Stack: 'Node.js, Playwright, Claude API', Year: '2026' },
 		caseStudy: {
 			overview:
 				'A command-line tool I built that audits a landing page the way a conversion specialist would. It captures the page on desktop and mobile, reviews it with AI against a 10-point checklist, suggests ranked A/B test ideas and builds a shareable HTML report.',
@@ -101,9 +104,9 @@ const projects = [
 			approach:
 				'Playwright captures both views and records where every element sits. The AI review reads the screenshots and page text, and each finding has to point to an element as evidence, which the report crops and highlights. A second pass turns the issues into conversion experiments scored by impact, confidence and effort. An optional agent clears cookie banners and popups before capture, using only safe actions.\n\nThe checklist and rules live in Markdown files, so I can tune the audit without touching the code, and an evaluation script checks whether a rule change actually improves the results.',
 			outcome:
-				'I use it on my own work: the latest redesign of this portfolio (sticky header, hero buttons, clearer labels) came straight from its report. It is still a prototype, and a web version is next on the roadmap.',
+				'I use it on my own work: the latest redesign of this portfolio (sticky header, hero buttons, clearer labels) came straight from its report. To use it without the terminal, there is also a small local app: paste a page address, and while it runs it shows each step with the real screenshot and issue counts. It is still a prototype, and a hosted web version is next on the roadmap.',
 		},
-		images: [auditorSummary, auditorIssueCta, auditorIssueHeadline, auditorCroIdeas],
+		images: [auditorSummary, auditorIssueCta, auditorIssueHeadline, auditorCroIdeas, auditorWaitingGif, auditorAppWaiting, auditorAppForm],
 		facets: [{ type: 'Development', icons: ['js'], image: auditorShot }],
 	},
 	{
@@ -220,6 +223,8 @@ const modalData = await Promise.all(
 		images: Array.isArray(project.images)
 			? await Promise.all(
 					project.images.map(async (img) => {
+						// Animated GIFs are used as-is: re-encoding to a still webp would drop the animation.
+						if (img.format === 'gif') return img.src;
 						const optimized = await getImage({
 							src: img,
 							width: Math.min(GALLERY_MAX_WIDTH, img.width),
